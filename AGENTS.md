@@ -4,4 +4,4 @@ Furthermore, you can use the CLI tool to dispatch commands and queries against a
 
 Data is stored in JSON files in `./data`.
 
-Read the [README.md](README.md) for details.
+Check `docs/*` for details about the cli and repo structure.
