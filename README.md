@@ -1,6 +1,8 @@
 # shelter-flow
 Reference Implementation of the Shelter Flow software developed in [The Living Specification](https://book.prooph-board.com)
 
+![The Living Specification](docs/assets/the_living_specification.jpeg)
+
 ## Blueprint
 
 Based on the [proophboard/em-to-code-blueprint](https://github.com/proophboard/em-to-code-blueprint)
