@@ -9,6 +9,7 @@ import { initializeMessageFactory, messageFactory } from '@lib/message-factory/m
 import { MachineClock } from '@lib/system-clock/machine-clock';
 import { CryptoUuidGenerator } from '@lib/uuid-generator/crypto-uuid-generator';
 import { validatePayload, getPayloadTypePath, getQueryTypePath } from './validator.js';
+import { toKebab } from '../lib/helpers/registry-reader.js';
 import { printCodegenHelp } from '../codegen/help.js';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -51,7 +52,7 @@ async function handleCommand(args: string[], snapshot: RegistrySnapshot): Promis
     process.exit(1);
   }
 
-  const payloadTypePath = getPayloadTypePath(domainPath, contextName, commandName);
+  const payloadTypePath = getPayloadTypePath(domainPath, toKebab(contextName), commandName);
   if (existsSync(payloadTypePath)) {
     try {
       validatePayload(payload, payloadTypePath);
@@ -65,7 +66,7 @@ async function handleCommand(args: string[], snapshot: RegistrySnapshot): Promis
     console.log(`⚠ No payload type definition found at: ${payloadTypePath}. Skipping validation.`);
   }
 
-  const contextModulePath = join(domainPath, contextName, 'index.ts');
+  const contextModulePath = join(domainPath, toKebab(contextName), 'index.ts');
   if (!existsSync(contextModulePath)) {
     console.error(`Context module not found: ${contextModulePath}`);
     process.exit(1);
@@ -126,7 +127,7 @@ async function resolveQuery(args: string[], snapshot: RegistrySnapshot): Promise
     process.exit(1);
   }
 
-  const queryTypePath = getQueryTypePath(domainPath, contextName, queryName);
+  const queryTypePath = getQueryTypePath(domainPath, toKebab(contextName), queryName);
   if (existsSync(queryTypePath)) {
     try {
       validatePayload(payload, queryTypePath);
@@ -140,7 +141,7 @@ async function resolveQuery(args: string[], snapshot: RegistrySnapshot): Promise
     console.log(`⚠ No query type definition found at: ${queryTypePath}. Skipping validation.`);
   }
 
-  const contextModulePath = join(domainPath, contextName, 'index.ts');
+  const contextModulePath = join(domainPath, toKebab(contextName), 'index.ts');
   if (!existsSync(contextModulePath)) {
     console.error(`Context module not found: ${contextModulePath}`);
     process.exit(1);
