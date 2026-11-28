@@ -84,7 +84,17 @@ npx app handle <ContextName.CommandName> '<json-payload>'
 npx app resolve <ContextName.QueryName> '<json-payload>'
 ```
 
-## 7. Common pitfalls
+## 7. Compilation verification
+
+After making changes, verify they compile correctly with:
+
+```bash
+npx tsc --noEmit
+```
+
+This catches type errors before testing or committing changes.
+
+## 8. Common pitfalls
 
 - ❌ Manually creating command/event objects instead of using messageFactory
 - ❌ Creating files by hand instead of using codegen CLI
