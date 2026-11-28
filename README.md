@@ -1,2 +1,10 @@
 # shelter-flow
-Reference Implementation of the Shelter Flow software developed in The Living Specification
+Reference Implementation of the Shelter Flow software developed in [The Living Specification](https://book.prooph-board.com)
+
+## Blueprint
+
+Based on the [proophboard/em-to-code-blueprint](https://github.com/proophboard/em-to-code-blueprint)
+
+## Follow the story
+
+The `main` branch contains the most up-to-date implementation, while feature branches named after book chapters contain the implementation at the time the Shelter Flow team was working on it in the corresponding chapter. So you can switch to a chapter branch and compare it with the book. 
